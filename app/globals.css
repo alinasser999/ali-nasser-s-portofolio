@@ -1,0 +1,585 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   LIGHT MONOCHROME TOKENS
+   Warm light gray · near-black text · neutral gray
+   ============================================================ */
+:root {
+  --background:   #e9e7e2;
+  --surface:      #f1efea;
+  --card:         #f5f3ee;
+  --foreground:   #1a1a1a;
+  --muted:        #5f5c57;
+  --silver:       #8a8780;
+  --silver-soft:  #6f6c66;
+  --warm:         #1a1a1a;
+  --warm-soft:    #444444;
+  --warm-bright:  #666666;
+  --cosmic:       #dad8d2;
+  --cosmic-glow:  rgba(0, 0, 0, 0.04);
+  --line:         rgba(0, 0, 0, 0.10);
+  --radius:       1.25rem;
+  --accent:       #7E98B8;
+
+  /* legacy aliases */
+  --gold:   #1a1a1a;
+  --beige:  #1a1a1a;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  * { border-color: var(--line); }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv01", "cv11";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(0, 0, 0, 0.14);
+    color: var(--foreground);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(0, 0, 0, 0.5);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Minimal scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #e9e7e2; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 99px;
+    border: 2px solid #e9e7e2;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.30);
+  }
+}
+
+/* ============================================================
+   LENIS
+   ============================================================ */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+@layer components {
+  .container-wide {
+    @apply mx-auto w-full max-w-[1320px] px-6 lg:px-10;
+  }
+
+  /* ---- Glass — frosted light ---- */
+  .glass {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.70),
+      rgba(255, 255, 255, 0.45)
+    );
+    backdrop-filter: blur(18px) saturate(120%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.60);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.80),
+      0 30px 90px -50px rgba(0, 0, 0, 0.30);
+  }
+
+  .glass-strong {
+    background: linear-gradient(
+      160deg,
+      rgba(245, 243, 238, 0.92),
+      rgba(233, 231, 226, 0.82)
+    );
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  /* ---- Gradient text — dark shimmer ---- */
+  .text-gradient-gold {
+    background: linear-gradient(120deg, #1a1a1a 0%, #777777 50%, #1a1a1a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .text-gradient-silver {
+    background: linear-gradient(120deg, #6f6c66 0%, #a8a49c 50%, #6f6c66 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.32em] text-muted;
+  }
+
+  /* ---- Animated border glow — warm amber ---- */
+  .border-glow {
+    position: relative;
+    isolation: isolate;
+  }
+  .border-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      130deg,
+      rgba(0, 0, 0, 0.22),
+      rgba(0, 0, 0, 0.03) 40%,
+      rgba(0, 0, 0, 0.03) 60%,
+      rgba(0, 0, 0, 0.18)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .border-glow:hover::before { opacity: 1; }
+
+  /* ---- Portrait frame ---- */
+  .portrait-frame {
+    position: relative;
+    isolation: isolate;
+    border-radius: 2rem;
+    overflow: hidden;
+  }
+  .portrait-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 100% 60% at 50% 100%, #e9e7e2 0%, transparent 65%),
+      radial-gradient(ellipse 60% 100% at 0%   50%, #e9e7e2 0%, transparent 55%),
+      radial-gradient(ellipse 60% 100% at 100% 50%, #e9e7e2 0%, transparent 55%),
+      linear-gradient(to top, #e9e7e2 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+@layer utilities {
+  /* Freeze all CSS animations within (used to pause off-screen sections). */
+  .anim-paused,
+  .anim-paused * {
+    animation-play-state: paused !important;
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(
+      to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(
+      to right, transparent, #000 12%, #000 88%, transparent);
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+  .text-balance  { text-wrap: balance; }
+  .text-pretty   { text-wrap: pretty; }
+  .perspective   { perspective: 1200px; }
+}
+
+/* ============================================================
+   ARCHITECTURE BACKDROP (hero)
+   Ambient cloud-architecture diagram behind the portrait.
+   Packets ride SVG paths via CSS offset-path; speed is a CSS var
+   flipped on .is-active (System Activity Mode) — no React re-renders.
+   ============================================================ */
+@keyframes arch-flow {
+  from { offset-distance: 0%; }
+  to   { offset-distance: 100%; }
+}
+@keyframes arch-pulse {
+  0%, 100% { opacity: 0.4;  transform: scale(1); }
+  50%      { opacity: 0.85; transform: scale(1.12); }
+}
+.arch-root { --pkt: 6s; }
+.arch-root.is-active { --pkt: 2.6s; }
+
+.arch-svg {
+  opacity: 0.40;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.arch-root.is-active .arch-svg { opacity: 0.65; }
+
+.arch-secondary {
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.arch-root.is-active .arch-secondary { opacity: 1; }
+
+.arch-packet {
+  offset-rotate: 0deg;
+  animation: arch-flow var(--pkt, 6s) linear infinite;
+}
+.arch-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: arch-pulse 6s ease-in-out infinite;
+}
+
+@keyframes orbit-cw  { to { transform: rotate(360deg);  } }
+@keyframes orbit-ccw { to { transform: rotate(-360deg); } }
+.animate-orbit-cw  { animation: orbit-cw  36s linear infinite; }
+.animate-orbit-ccw { animation: orbit-ccw 44s linear infinite; }
+
+/* ============================================================
+   EXPERTISE NETWORK (hero) — living cloud-infrastructure graph
+   Spokes hold structure; chords form/dissolve; accent pulses
+   ride every active path. All strokes use non-scaling-stroke so
+   the non-uniform viewBox map keeps line weight crisp.
+   ============================================================ */
+@keyframes net-flow { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes net-node-breathe {
+  0%, 100% { transform: scale(1);    opacity: 0.5; }
+  50%      { transform: scale(1.35); opacity: 0.9; }
+}
+
+.net-root { --flow: 6s; }
+.net-root.is-active { --flow: 3.4s; }
+
+.net-link {
+  fill: none;
+  stroke: #7E98B8;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.net-link.is-distant { stroke-opacity: 0.12; }
+.net-link.is-spoke   { stroke-opacity: 0.36; }
+.net-link.is-chord   { stroke-opacity: 0.44; }
+.net-root.is-active .net-link.is-spoke { stroke-opacity: 0.5; }
+.net-root.is-active .net-link.is-chord { stroke-opacity: 0.6; }
+.net-link.is-front   { stroke-opacity: 0.24; }
+.net-link.is-hi {
+  stroke-opacity: 0.72 !important;
+  stroke-width: 2;
+}
+
+.net-pulse {
+  offset-rotate: 0deg;
+  fill: #6E8FB8;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 4px rgba(126, 152, 184, 0.75));
+  animation: net-flow var(--flow, 6s) linear infinite;
+  will-change: offset-distance;
+}
+.net-pulse.is-front { opacity: 0.7; }
+.net-pulse.is-hi    { opacity: 1; filter: drop-shadow(0 0 6px rgba(126, 152, 184, 0.95)); }
+
+.net-dot-ring {
+  fill: none;
+  stroke: #7E98B8;
+  stroke-width: 1.2;
+  stroke-opacity: 0.7;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: net-node-breathe 6s ease-in-out infinite;
+}
+.net-dot-core { fill: #7E98B8; opacity: 0.8; }
+
+/* atmosphere — blueprint grid + soft radial behind the figure */
+.net-grid {
+  background-image:
+    linear-gradient(rgba(126, 152, 184, 0.65) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(126, 152, 184, 0.65) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.06;
+  -webkit-mask-image: radial-gradient(ellipse 58% 54% at 56% 42%, #000 26%, transparent 76%);
+  mask-image: radial-gradient(ellipse 58% 54% at 56% 42%, #000 26%, transparent 76%);
+}
+.net-radial {
+  background: radial-gradient(ellipse 52% 48% at 58% 40%, rgba(126, 152, 184, 0.16), transparent 70%);
+}
+
+/* glass node pills */
+.net-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0.34rem 0.72rem;
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--foreground);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6));
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(126, 152, 184, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 10px 26px -14px rgba(126, 152, 184, 0.4);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.net-pill[data-hot="true"] {
+  border-color: rgba(126, 152, 184, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 14px 32px -12px rgba(126, 152, 184, 0.55);
+}
+.net-pill-dot {
+  width: 0.34rem;
+  height: 0.34rem;
+  flex: none;
+  border-radius: 9999px;
+  background: #7E98B8;
+}
+
+/* ============================================================
+   PROJECT ARCHITECTURE DIAGRAMS
+   Each project's cover is a small system diagram in the same
+   network language as the hero — paper + blueprint grid +
+   Slate Azure nodes/links + a flowing pulse. Brightens on the
+   parent card's hover (.group:hover).
+   ============================================================ */
+.pdg-grid {
+  background-image:
+    linear-gradient(rgba(126, 152, 184, 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(126, 152, 184, 0.55) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.07;
+}
+.pdg-link {
+  fill: none;
+  stroke: #7E98B8;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-opacity: 0.4;
+  transition: stroke-opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .pdg-link { stroke-opacity: 0.62; }
+.pdg-node { fill: #f5f3ee; stroke: #7E98B8; stroke-width: 1.4; stroke-opacity: 0.85; }
+.pdg-node-core { fill: #7E98B8; }
+.pdg-label {
+  fill: #5f5c57;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pdg-pulse {
+  offset-rotate: 0deg;
+  fill: #6E8FB8;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 3px rgba(126, 152, 184, 0.7));
+  animation: net-flow 4.6s linear infinite;
+}
+.group:hover .pdg-pulse { animation-duration: 2.8s; }
+
+/* ============================================================
+   REACT BITS — SpotlightCard
+   Cursor-following radial highlight via CSS custom props.
+   ============================================================ */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-color: rgba(26, 26, 26, 0.07);
+}
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    380px circle at var(--spot-x) var(--spot-y),
+    var(--spot-color),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+.spotlight-card:hover::before { opacity: 1; }
+
+/* ============================================================
+   REACT BITS — BentoSpotlight (Expertise grid)
+   Global cursor spotlight across all skill cards simultaneously.
+   ============================================================ */
+.bento-grid-card {
+  --bento-glow-x: 50%;
+  --bento-glow-y: 50%;
+  --bento-glow: 0;
+  position: relative;
+  overflow: hidden;
+}
+.bento-grid-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    300px circle at var(--bento-glow-x) var(--bento-glow-y),
+    rgba(26, 26, 26, calc(var(--bento-glow) * 0.55)),
+    transparent 55%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.3s ease;
+}
+
+/* ============================================================
+   REACT BITS — Dark Contact section
+   One full-bleed dark moment that breaks paper monotony.
+   ============================================================ */
+@keyframes silk-drift {
+  0%, 100% { background-position: 0% 60%; }
+  50%       { background-position: 100% 40%; }
+}
+@keyframes grain-drift {
+  0%, 100% { transform: translate(0, 0); }
+  20%      { transform: translate(-2%, -2%); }
+  40%      { transform: translate(2%, -1%); }
+  60%      { transform: translate(-1%, 2%); }
+  80%      { transform: translate(2%, 2%); }
+}
+.contact-dark {
+  background: linear-gradient(
+    135deg,
+    #141414 0%,
+    #1c1c1c 28%,
+    #161616 58%,
+    #1e1e1e 100%
+  );
+  background-size: 300% 300%;
+  animation: silk-drift 10s ease infinite;
+  position: relative;
+}
+.contact-dark::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  animation: grain-drift 7s steps(1) infinite;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* ============================================================
+   MOBILE JOURNEY — premium horizontal milestone carousel
+   Native scroll-snap (momentum + magnetic snap), blueprint
+   parallax backdrop, and an architecture-style roadmap spine
+   that draws itself forward as you swipe. Mobile/tablet only.
+   ============================================================ */
+.mj-scroll {
+  -webkit-overflow-scrolling: touch;        /* iOS inertia */
+  scrollbar-width: none;                     /* Firefox */
+  scroll-padding-inline: 8vw;
+  overscroll-behavior-x: contain;
+}
+.mj-scroll::-webkit-scrollbar { display: none; height: 0; width: 0; }
+
+/* faint blueprint grid behind the cards (parallax layer) */
+.mj-grid {
+  background-image:
+    linear-gradient(rgba(126, 152, 184, 0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(126, 152, 184, 0.6) 1px, transparent 1px);
+  background-size: 46px 46px;
+  opacity: 0.05;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 82%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 82%);
+}
+
+/* ============================================================
+   DESKTOP JOURNEY — cinematic scroll-driven story of growth
+   A living blueprint route that draws itself as you scroll,
+   milestones igniting one by one, a giant editorial year
+   behind it all. Strokes use non-scaling-stroke so the
+   preserveAspectRatio="none" stage keeps line weight crisp.
+   ============================================================ */
+.dj-grid {
+  background-image:
+    linear-gradient(rgba(126, 152, 184, 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(126, 152, 184, 0.55) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.045;
+}
+.dj-route-ghost {
+  fill: none;
+  stroke: #7E98B8;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-opacity: 0.16;
+  stroke-dasharray: 2 7;
+  transition: stroke-opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dj-route-ghost.is-hot { stroke-opacity: 0.32; }
+.dj-route-draw {
+  fill: none;
+  stroke: url(#dj-stroke);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dj-route-pulse {
+  fill: none;
+  stroke: #6E8FB8;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(126, 152, 184, 0.85));
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
