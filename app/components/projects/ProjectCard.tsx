@@ -5,7 +5,7 @@ import { projects, type Project } from "@/data/projects";
 import { Icon } from "@/components/ui/Icon";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ProjectDiagram } from "./ProjectDiagram";
-import { fadeUp } from "@/lib/animations";
+import { fadeUp, VIEWPORT } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
 export function ProjectCard({
@@ -21,6 +21,9 @@ export function ProjectCard({
 
   return (
     <motion.article
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT}
       variants={fadeUp}
       className="group grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
     >
@@ -32,8 +35,16 @@ export function ProjectCard({
           flipped && "lg:order-2"
         )}
       >
-        {/* Architecture diagram — the project's system, in the hero's network language */}
-        <ProjectDiagram project={project} />
+        {/* Architecture diagram or Project Image */}
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={project.title}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        ) : (
+          <ProjectDiagram project={project} />
+        )}
 
         {/* Index marker */}
         <span className="absolute left-6 top-5 font-display text-sm tracking-widest text-muted/70">

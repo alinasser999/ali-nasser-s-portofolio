@@ -9,15 +9,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { projects, type Project } from "@/data/projects";
+import { type Project } from "@/data/projects";
 import { ProjectDiagram } from "./ProjectDiagram";
 import { Icon } from "@/components/ui/Icon";
 import { EASE } from "@/lib/animations";
 
-const TOTAL = projects.length;
-const PAD = String(TOTAL).padStart(2, "0");
-
-export function ProjectsMobile({ onOpen }: { onOpen: (p: Project) => void }) {
+export function ProjectsMobile({ onOpen, projects = [] }: { onOpen: (p: Project) => void; projects: Project[] }) {
+  const TOTAL = projects.length;
+  const PAD = String(TOTAL).padStart(2, "0");
   const reduced = useReducedMotion();
   const scrollRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -120,9 +119,17 @@ export function ProjectsMobile({ onOpen }: { onOpen: (p: Project) => void }) {
               aria-label={`View ${p.title} case study`}
               className="group block w-full cursor-pointer text-left"
             >
-              {/* diagram cover */}
+              {/* diagram or image cover */}
               <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[1.5rem] border border-line shadow-glow">
-                <ProjectDiagram project={p} />
+                {p.image ? (
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                ) : (
+                  <ProjectDiagram project={p} />
+                )}
                 <span className="absolute left-5 top-4 font-display text-xs tracking-widest text-muted/70">
                   {p.index} / {PAD}
                 </span>

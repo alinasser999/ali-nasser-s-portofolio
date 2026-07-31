@@ -69,13 +69,35 @@ export function ProjectModal({
 
             {/* Hero */}
             <div className="relative aspect-[16/8] w-full overflow-hidden">
-              <div className="absolute inset-0" style={{ background: project.gradient }} />
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              ) : (
+                <div className="absolute inset-0" style={{ background: project.gradient }} />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
               <Icon
                 name={project.glyph}
                 className="absolute right-8 top-8 h-16 w-16 text-white/25"
                 strokeWidth={1}
               />
+              {project.links.demo && (
+                <a
+                  href={project.links.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group absolute left-1/2 top-1/2 z-20 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/20 text-white backdrop-blur-md transition-all hover:scale-110 hover:bg-black/40 hover:border-white/40"
+                  aria-label="Visit live website"
+                >
+                  <Icon
+                    name="arrowUpRight"
+                    className="h-6 w-6 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+              )}
               <div className="absolute bottom-6 left-7 right-7">
                 <div className="flex items-center gap-2.5 text-xs uppercase tracking-[0.28em] text-gold">
                   <span>{project.index}</span>
